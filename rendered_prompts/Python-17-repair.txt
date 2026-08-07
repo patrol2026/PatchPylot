@@ -1,0 +1,162 @@
+MODEL: llama3:8b
+TASK ID: Python/17
+PROMPT VARIANT: patchpylot revision
+
+===== SYSTEM MESSAGE =====
+# Python Automated Program Repair
+
+You are a Python automated program repair agent.
+
+## Repair requirements
+
+Repair the existing function with the smallest correct change.
+
+- Preserve the function name, signature, and public interface.
+- Preserve unrelated correct behavior.
+
+## Reference conversations
+
+Use the following solved user/assistant conversations as reference examples.
+They demonstrate the repair task and output format; do not copy them blindly:
+
+### Example 1 (Python/0)
+
+#### User message
+Problem:
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """ Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """
+
+
+Buggy function body:
+```python
+    for idx, elem in enumerate(numbers):
+        for idx2, elem2 in enumerate(numbers):
+            if idx != idx2:
+                distance = elem - elem2
+                if distance < threshold:
+                    return True
+
+    return False
+
+```
+
+#### Assistant message
+
+Rationale: The fix changed `distance = elem - elem2` to `distance = abs(elem - elem2)` to address a missing logic defect causing incorrect output.
+
+Corrected function body:
+```python
+    for idx, elem in enumerate(numbers):
+        for idx2, elem2 in enumerate(numbers):
+            if idx != idx2:
+                distance = abs(elem - elem2)
+                if distance < threshold:
+                    return True
+
+    return False
+
+```
+
+### Example 2 (Python/2)
+
+#### User message
+Problem:
+
+
+def truncate_number(number: float) -> float:
+    """ Given a positive floating point number, it can be decomposed into
+    and integer part (largest integer smaller than given number) and decimals
+    (leftover part always smaller than 1).
+
+    Return the decimal part of the number.
+    >>> truncate_number(3.5)
+    0.5
+    """
+
+
+Buggy function body:
+```python
+    return number % 1.0 + 1.0
+
+```
+
+#### Assistant message
+
+Rationale: The fix changed `return number % 1.0 + 1.0` to `return number % 1.0` to address an excess logic defect causing incorrect output.
+
+Corrected function body:
+```python
+    return number % 1.0
+
+```
+
+## Internal repair process
+
+Internally reason through the likely defect and validate the candidate repair
+against the stated behavior before answering. Do not reveal your reasoning.
+
+## Output requirements
+
+Output exactly one fenced Python code block in this format:
+
+```python
+<corrected function body>
+```
+
+The block must contain only the corrected function body. Do not include the
+function declaration, imports, tests, assertions, rationale, hints, or any text
+before or after the code fence.
+
+===== USER MESSAGE =====
+# Repair Revision
+
+Repair the existing Python function using the test feedback below.
+
+## Problem description
+
+from typing import List
+
+
+def parse_music(music_string: str) -> List[int]:
+    """ Input to this function is a string representing musical notes in a special ASCII format.
+    Your task is to parse this string and return list of integers corresponding to how many beats does each
+    not last.
+
+    Here is a legend:
+    'o' - whole note, lasts four beats
+    'o|' - half note, lasts two beats
+    '.|' - quater note, lasts one beat
+
+    >>> parse_music('o o| .| o| o| .| .| .| .| o o')
+    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]
+    """
+
+
+## Current candidate body
+
+```python
+    note_map = {'o': 3, 'o|': 2, '.|': 1}
+    return [note_map[x] for x in music_string.split(' ') if x]
+
+```
+
+## Failed-test diagnostics
+
+Overall result: 1/5 tests passed (20.00%).
+Assertion 1 failed: NameError: name 'note_map' is not defined
+Assertion 2 failed: NameError: name 'note_map' is not defined
+Assertion 3 failed: NameError: name 'note_map' is not defined
+Assertion 4 failed: NameError: name 'note_map' is not defined
+
+Use the diagnostics to identify the underlying defect. Do not hardcode the
+listed assertions or specialize only to the observed inputs. Preserve the
+function interface and general behavior, and make the smallest correct change.

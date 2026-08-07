@@ -1,0 +1,32 @@
+# JavaScript Repair Revision
+
+Repair the current JavaScript candidate using the execution feedback.
+
+## Problem
+
+{{ prompt }}
+
+## Declaration
+
+```javascript
+{{ declaration }}
+```
+
+## Current candidate
+
+```javascript
+{{ current_code }}
+```
+
+## Feedback
+
+{{ feedback }}
+
+{% if guidance|default('') %}
+## Repair guidance
+
+{{ guidance }}
+{% endif %}
+
+Fix the general defect without hardcoding test inputs. Return exactly one
+fenced `javascript` block containing the complete corrected function only.

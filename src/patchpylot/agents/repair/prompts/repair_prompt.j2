@@ -1,0 +1,69 @@
+# Repair Revision
+
+Repair the existing Python function using the test feedback below and return a
+complete drop-in replacement. Preserve the exact function name, parameter
+names, parameter order, default values, annotations, return annotation,
+asynchronous status, decorators, and public interface. Do not rename, add,
+remove, or reorder parameters.
+
+## Problem description
+
+{{ prompt }}
+
+## Exact function declaration to preserve
+
+```python
+{{ declaration }}
+```
+
+Use this declaration as authoritative. Examples inside the problem description
+must not change the target function name or signature.
+
+## Target entry point
+
+`{{ entry_point }}`
+
+Return the complete replacement for this target only. Other helper definitions
+in the supplied context are supporting context, not replacement targets.
+
+{% if understanding|default('') %}
+## Refined specification understanding
+
+{{ understanding }}
+{% endif %}
+
+## Current candidate body
+
+```python
+{{ current_code }}
+```
+
+The candidate lines are numbered exactly as shown. Any line references in the
+repair guidance refer to these numbers.
+
+{% if history|default('') %}
+## Bounded repair conversation memory
+
+{{ history }}
+{% endif %}
+
+## Failed-test diagnostics
+
+{{ feedback }}
+
+{% if guidance|default('') %}
+## Guidance from the repair diagnosis agent
+
+{{ guidance }}
+{% endif %}
+
+Use the diagnostics to identify the underlying defect. Do not hardcode the
+listed assertions or specialize only to the observed inputs. Preserve the
+function interface and general behavior, and make the smallest correct change.
+
+Return exactly one fenced Python block containing the complete corrected
+function, including its declaration. Do not output imports, tests, assertions,
+rationale, hints, unrelated top-level functions, or any prose. Return exactly one
+top-level function with the original name. Nested helper functions inside it
+are allowed. Use Python 3.12 standard-library functionality and the imports
+already supplied by the benchmark; do not add third-party dependencies.

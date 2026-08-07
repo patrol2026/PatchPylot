@@ -1,0 +1,34 @@
+# Java Repair Revision
+
+Repair the current Java candidate using the execution diagnostics below.
+
+## Problem
+
+{{ prompt }}
+
+## Exact declaration
+
+```java
+{{ declaration }}
+```
+
+## Current candidate implementation
+
+```java
+{{ current_code }}
+```
+
+## Execution diagnostics
+
+{{ feedback }}
+
+{% if guidance|default('') %}
+## Repair guidance
+
+{{ guidance }}
+{% endif %}
+
+Fix the underlying general defect. Do not hardcode the displayed test inputs,
+change the method signature, or return explanations. Return exactly one fenced
+`java` block containing the corrected method implementation and the closing
+braces for the method and `Solution` class.

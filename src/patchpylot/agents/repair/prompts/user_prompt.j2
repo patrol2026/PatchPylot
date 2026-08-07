@@ -1,0 +1,58 @@
+# Repair Task
+
+Repair the following Python function and return a complete drop-in replacement.
+
+Preserve the exact function name, parameter names, parameter order, default
+values, annotations, return annotation, asynchronous status, decorators, and
+public interface. Do not rename, add, remove, or reorder parameters. Return
+the unchanged declaration together with its corrected body.
+
+## Problem description
+
+{{ prompt }}
+
+## Exact function declaration to replace
+
+```python
+{{ declaration }}
+```
+
+Use this declaration as authoritative. Examples inside the problem description
+must not change the target function name or signature.
+
+## Target entry point
+
+`{{ entry_point }}`
+
+This is the function whose complete replacement you must return. Other helper
+definitions in the supplied context are supporting context, not replacement
+targets.
+
+{% if understanding|default('') %}
+## Refined specification understanding
+
+{{ understanding }}
+{% endif %}
+
+## Buggy function body
+
+```python
+{{ buggy }}
+```
+
+## Required output
+
+Return exactly one fenced Python block containing the complete corrected
+function:
+
+```python
+def <original_function>(<original_parameters>):
+    <corrected body statements>
+```
+
+Replace the placeholders with the original declaration and corrected code.
+Do not write the placeholders literally. Do not include imports, tests,
+assertions, rationale, hints, unrelated top-level functions, or prose. Nested
+helper functions inside the repaired function are allowed. Use Python 3.12
+standard-library functionality and the imports already supplied by the
+benchmark; do not add third-party dependencies.

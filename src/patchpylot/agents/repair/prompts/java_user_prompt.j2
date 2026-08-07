@@ -1,0 +1,33 @@
+# Repair Task
+
+Repair the following Java method and return a complete drop-in implementation.
+
+## Problem description
+
+{{ prompt }}
+
+## Exact declaration already supplied by the evaluator
+
+```java
+{{ declaration }}
+```
+
+## Target entry point
+
+`{{ entry_point }}`
+
+## Buggy implementation
+
+```java
+{{ buggy }}
+```
+
+{% if few_shot_examples %}
+Use the reference repairs in the system instructions as examples of the
+expected Java output format. Infer the current defect independently.
+{% endif %}
+
+Preserve the exact method interface and unrelated correct behavior. Do not
+hardcode the examples or visible test inputs. Return exactly one fenced `java`
+code block containing only the corrected method implementation and the closing
+braces for the method and `Solution` class.

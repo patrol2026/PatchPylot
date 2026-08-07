@@ -1,0 +1,38 @@
+# Repair guidance request
+
+## Problem description
+
+{{ problem }}
+
+## Function declaration
+
+```python
+{{ declaration }}
+```
+
+## Current candidate function body
+
+```python
+{{ current_code }}
+```
+
+{% if history|default('') %}
+## Bounded repair conversation memory
+
+{{ history }}
+{% endif %}
+
+## Failed-test diagnostics
+
+{{ feedback }}
+
+{% if understanding|default('') %}
+## Current specification understanding
+
+{{ understanding }}
+{% endif %}
+
+Provide concise, general guidance for the repair agent.
+Include a numbered `## Step-by-step fix plan` that refers to the numbered
+candidate lines, identifies what must change at each line or range, and states
+the intended behavior after the change. Do not write replacement code.
