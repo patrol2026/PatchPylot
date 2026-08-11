@@ -216,11 +216,6 @@ data/                          # Benchmark JSONL (generated, gitignored)
 results/                       # Run outputs (generated, gitignored)
 ```
 
-Additional documentation:
-
-- [run.md](run.md) — the full benchmark run matrix and per-language status
-- [challenges.md](challenges.md) — evaluation-design decisions and their rationale
-
 ## Citation
 
 If you use PatchPylot in your research, please cite the accompanying paper:
